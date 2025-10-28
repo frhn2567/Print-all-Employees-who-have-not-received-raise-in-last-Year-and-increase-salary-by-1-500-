@@ -1,0 +1,71 @@
+
+import java.util.*;
+import java.util.stream.*;
+import java.time.LocalDate;
+
+
+class Employee {
+    private String name;
+    private Double salary;
+    private LocalDate lastRaiseDate;
+
+    // Constructor
+    public Employee(String name, Double salary, LocalDate lastRaiseDate) {
+        this.name = name;
+        this.salary = salary;
+        this.lastRaiseDate = lastRaiseDate;
+    }
+
+    // Getters
+    public String getName() {
+        return name;
+    }
+
+    public Double getSalary() {
+        return salary;
+    }
+
+    public LocalDate getLastRaiseDate() {
+        return lastRaiseDate;
+    }
+
+    // Setter for salary
+    public void setSalary(Double salary) {
+        this.salary = salary;
+    }
+
+    // Setter for lastRaiseDate
+    public void setLastRaiseDate(LocalDate lastRaiseDate) {
+        this.lastRaiseDate = lastRaiseDate;
+    }
+
+    // toString() for easy printing
+    @Override
+    public String toString() {
+        return "Name: " + name +
+               "\nSalary: " + salary +
+               "\nLast Raise Date: " + (lastRaiseDate != null ? lastRaiseDate : "Never") +
+               "\n----------------------------";
+    }
+}
+
+public class RaiseSalary
+{
+	public static void main(String[] args) {
+		
+		List<Employee> listofEmp=Arrays.asList(
+		    new Employee("Allen",23000D,LocalDate.of(2024,3,10)),
+		    new Employee("Tom",33000D,LocalDate.of(2024,7,15)),
+		    new Employee("harry",63000D,LocalDate.of(2022,3,10)),
+		    new Employee("miller",13000D,null)
+		    );
+		LocalDate oneYearOldDate=LocalDate.now().minusYears(1);
+		listofEmp.stream()
+		          .filter(emp->emp.getLastRaiseDate()==null || emp.getLastRaiseDate().isBefore(oneYearOldDate))
+		          .map(emp->{emp.setSalary(emp.getSalary()+1500);
+		              return emp;
+		          })
+		          .forEach(System.out::println);
+		          
+	}
+}
